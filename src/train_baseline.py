@@ -27,18 +27,10 @@ y = df["pKd"].values
 print(f"Features (X): {X.shape}")
 print(f"Labels   (y): {y.shape}")
 
-# ── 3. Train/test split ────────────────────────────────────────────────────────
-# stratify by drug to avoid same drug in train and test
-unique_drugs = df["Drug_ID"].unique()
-train_drugs, test_drugs = train_test_split(
-    unique_drugs, test_size=0.2, random_state=42
+# ── 3. Train/test split (random split) ────────────────────────────────────────
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
 )
-
-train_mask = df["Drug_ID"].isin(train_drugs)
-test_mask  = df["Drug_ID"].isin(test_drugs)
-
-X_train, y_train = X[train_mask], y[train_mask]
-X_test,  y_test  = X[test_mask],  y[test_mask]
 
 print(f"\nTrain size: {X_train.shape[0]} pairs")
 print(f"Test size:  {X_test.shape[0]} pairs")
