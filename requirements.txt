@@ -1,0 +1,12 @@
+rdkit
+xgboost
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+shap
+streamlit
+joblib
+fuzzywuzzy
+setuptools
